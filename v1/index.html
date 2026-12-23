@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; form-action mailto:; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Netrapal | Database and Reporting Consulting for Hedge Fund, Banks</title>
+<meta name="description" content="Netrapal is a Chicago IT consultancy for financial firms: regulatory data reporting, data warehouses, database design and tuning, and AI queries in plain English.">
+<meta name="theme-color" content="#0b4a3a">
+<link rel="canonical" href="https://www.netrapal.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.netrapal.com/">
+<meta property="og:title" content="Netrapal | Database and Reporting Consulting for Hedge Fund, Banks">
+<meta property="og:description" content="Regulatory data reporting, data warehouses, database design and tuning, and AI queries in plain English. Based in Chicago.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="contact.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header wrap">
+  <a class="wordmark" href="#top" id="top">Netrapal</a>
+  <nav aria-label="Main">
+    <a href="#services">Services</a>
+    <!-- <a href="#platforms">Databases</a> -->
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero wrap">
+    <h1>We build databases and reports.</h1>
+    <div class="hero-side">
+      <p>We model data warehouses to store large and complex data.</p>
+      <p>We help build all your reporting needs (specially regulatory reporting) based on your existing data</p>
+      <p>All work is done in USA. Based out of Chicago.</p>
+      <a class="button" href="#contact">Contact us</a>
+    </div>
+  </section>
+
+<!-- 
+  <section class="demo wrap" aria-labelledby="demo-title">
+    <div class="demo-query">
+      <h2 id="demo-title">Ask in English. Get SQL you can check.</h2>
+      <p class="question">“Which four counterparties were we most exposed to at the last quarter end?”</p>
+
+      <fieldset class="dialects">
+        <legend>Show the query for</legend>
+        <input type="radio" name="dialect" id="d-snow" checked><label for="d-snow">Snowflake</label>
+        <input type="radio" name="dialect" id="d-mssql"><label for="d-mssql">SQL Server</label>
+        <input type="radio" name="dialect" id="d-pg"><label for="d-pg">Postgres</label>
+
+<pre class="sql sql-snow" tabindex="0" aria-label="Snowflake query"><code><b>SELECT</b> counterparty,
+       <b>SUM</b>(net_exposure) <b>AS</b> exposure
+<b>FROM</b>   positions
+<b>WHERE</b>  as_of_date = <b>LAST_DAY</b>(
+  <b>DATEADD</b>(quarter, -1, <b>CURRENT_DATE</b>),
+  quarter)
+<b>GROUP BY</b> counterparty
+<b>ORDER BY</b> exposure <b>DESC</b>
+<b>LIMIT</b>  4;</code></pre>
+<pre class="sql sql-mssql" tabindex="0" aria-label="SQL Server query"><code><b>SELECT TOP</b> (4)
+       counterparty,
+       <b>SUM</b>(net_exposure) <b>AS</b> exposure
+<b>FROM</b>   positions
+<b>WHERE</b>  as_of_date = <b>EOMONTH</b>(
+  <b>DATETRUNC</b>(quarter, <b>GETDATE</b>()),
+  -1)
+<b>GROUP BY</b> counterparty
+<b>ORDER BY</b> exposure <b>DESC</b>;</code></pre>
+<pre class="sql sql-pg" tabindex="0" aria-label="Postgres query"><code><b>SELECT</b> counterparty,
+       <b>SUM</b>(net_exposure) <b>AS</b> exposure
+<b>FROM</b>   positions
+<b>WHERE</b>  as_of_date =
+  <b>date_trunc</b>('quarter', <b>current_date</b>)::<b>date</b> - 1
+<b>GROUP BY</b> counterparty
+<b>ORDER BY</b> exposure <b>DESC</b>
+<b>LIMIT</b>  4;</code></pre>
+      </fieldset>
+    </div>
+
+    <div class="printout">
+      <table>
+        <caption>Net exposure, $ millions</caption>
+        <thead><tr><th scope="col">Counterparty</th><th scope="col">Exposure</th></tr></thead>
+        <tbody>
+          <tr><td>Counterparty A</td><td>412.6</td></tr>
+          <tr><td>Counterparty B</td><td>287.1</td></tr>
+          <tr><td>Counterparty C</td><td>164.9</td></tr>
+          <tr><td>Counterparty D</td><td>98.3</td></tr>
+        </tbody>
+      </table>
+      <p>Made-up sample data. The answer is the same whichever database it runs on.</p>
+    </div>
+  </section>
+-->
+
+  <section class="services wrap" id="services">
+    <h2>What we do</h2>
+    <div class="service-list">
+      <article>
+        <h3>Regulatory data reporting</h3>
+        <p>We collect, check and format the data your regulators ask for, so that each reported figure can be traced back to its source system.</p>
+      </article>
+      <article>
+        <h3>Data warehouse development</h3>
+        <p>We bring trades, positions, prices and reference data into one warehouse, so your teams report the same numbers.</p>
+      </article>
+      <article>
+        <h3>Database design and optimization</h3>
+        <p>We design new schemas and fix slow ones, from data models and indexes to the queries that hold up your overnight run.</p>
+      </article>
+      <article>
+        <h3>AI queries in plain English</h3>
+        <p>We connect AI to the databases you already have. Your staff ask a question in their own words and see both the answer and the SQL behind it.</p>
+      </article>
+    </div>
+  </section>
+
+<!--
+  <section class="platforms" id="platforms">
+    <div class="wrap">
+      <h2>Relational databases are our specialty</h2>
+      <dl>
+        <div><dt>Snowflake</dt><dd>Warehouse builds, data loading, and keeping compute costs under control.</dd></div>
+        <div><dt>SQL Server</dt><dd>Schema design, query tuning, and modernizing long-running systems.</dd></div>
+        <div><dt>Postgres</dt><dd>Data modeling, indexing, and moving to it from other databases.</dd></div>
+      </dl>
+      <p class="usa">We’re located in Chicago, Illinois, and all of our consulting work is done in the USA.</p>
+    </div>
+  </section>
+-->
+
+  <section class="contact wrap" id="contact">
+    <div class="contact-intro">
+      <h2>Tell us what you’re working on</h2>
+      <p>Write to us directly:<br><a href="mailto:netrapalgroup@gmail.com">netrapalgroup@gmail.com</a></p>
+      <p>A few lines about your data and what you need.</p>
+    </div>
+
+    <form id="contact-form" action="mailto:netrapalgroup@gmail.com?subject=Website%20inquiry" method="post" enctype="text/plain">
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" name="name" autocomplete="name" maxlength="100" required>
+      </div>
+      <div class="field">
+        <label for="email">Work email</label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required>
+      </div>
+      <div class="field">
+        <label for="company">Company <span>(optional)</span></label>
+        <input id="company" name="company" autocomplete="organization" maxlength="100">
+      </div>
+      <div class="field">
+        <label for="topic">Topic</label>
+        <select id="topic" name="topic">
+          <option>General question</option>
+          <option>Regulatory data reporting</option>
+          <option>Data warehouse development</option>
+          <option>Database design and optimization</option>
+          <option>AI queries in plain English</option>
+        </select>
+      </div>
+      <div class="field wide">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="6" maxlength="1200" required></textarea>
+      </div>
+      <div class="wide">
+        <button class="button" type="submit">Continue in email</button>
+        <p class="hint" id="form-hint">This opens your email app with the message filled in. You press send there.</p>
+      </div>
+      <div class="wide result" id="form-result" role="status" tabindex="-1"></div>
+      <div class="wide fallback" id="form-fallback" hidden>
+        <a class="button secondary" id="gmail-link" target="_blank" rel="noopener noreferrer" href="https://mail.google.com/">Open in Gmail</a>
+        <button class="button secondary" id="copy-button" type="button">Copy message</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>© 2026 Netrapal</p>
+  <p>Chicago, Illinois, USA.</p>
+</footer>
+</body>
+</html>
